@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Animal Care — Wildlife Rescue &amp; AI Command Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="logo-emblem.jpg" alt="Wild Animal Care Logo" style="width:42px;height:42px;display:block;border-radius:50%;object-fit:cover;border:1.5px solid rgba(253,230,138,0.75);box-shadow:0 3px 10px rgba(0,0,0,0.35);" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Wild Animal Care</span>
+          <span class="brand-sub">Rescue &amp; AI Command</span>
+        </div>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" title="Close menu" aria-label="Close sidebar">
+          ✕
+        </button>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarNav">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="system-status-pill">
+          <span class="pulse-dot green"></span>
+          <div class="status-meta">
+            <strong>Telemetry Online</strong>
+            <span id="sidebarSyncText">4 Patrols • AI Active</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Command Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <span>Wild Animal Care</span>
+              <span class="sep">/</span>
+              <span id="headerSectionTag">Operations</span>
+            </div>
+            <h1 id="headerTitle">Dashboard Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="global-search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="globalSearchInput"
+              placeholder="Search species, rescues, reports, volunteers, locations..."
+              autocomplete="off"
+            />
+            <div class="search-results-popover hidden" id="globalSearchResults"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-emergency btn-sm" id="quickEmergencyBtn" title="Report Emergency">
+            <span class="pulse-dot white"></span>
+            <span>SOS Report</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="quickRescueBtn">
+            + Rescue Request
+          </button>
+          <button class="icon-btn has-badge" id="headerNotifBtn" title="Notifications" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="badge-count" id="headerNotifCount">0</span>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <div class="user-chip" id="headerUserChip" title="Signed in as Command Director">
+            <div class="avatar">DR</div>
+            <div class="user-chip-info">
+              <strong>Dr. Maya Lin</strong>
+              <span>Chief Director</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Live Emergency Banner (shown when active critical emergencies exist) -->
+      <div class="emergency-ticker hidden" id="emergencyTicker"></div>
+
+      <!-- Dynamic Route Content -->
+      <main class="content-area" id="mainContent">
+        <!-- Rendered by script.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Overlay -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal Title</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts (works seamlessly via file:// or http://) -->
+  <script defer src="data.js"></script>
+  <script defer src="modules.js"></script>
+  <script defer src="ai-modules.js"></script>
+  <script defer src="script.js"></script>
+</body>
+</html>

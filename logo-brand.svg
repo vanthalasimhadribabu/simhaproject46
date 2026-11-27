@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" fill="none">
+  <defs>
+    <linearGradient id="bgShieldF" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#15803D"/>
+      <stop offset="55%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#042F2E"/>
+    </linearGradient>
+    <linearGradient id="goldArcF" x1="26" y1="22" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="mintLeafF" x1="30" y1="30" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="url(#bgShieldF)"/>
+  <rect x="9" y="9" width="102" height="102" rx="23" stroke="url(#goldArcF)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M26 70C26 89 41 100 60 100C79 100 94 89 94 70" stroke="url(#goldArcF)" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M26 68C22 54 29 41 40 37C39 49 35 60 26 68Z" fill="#34D399" fill-opacity="0.88"/>
+  <path d="M94 68C98 54 91 41 80 37C81 49 85 60 94 68Z" fill="#34D399" fill-opacity="0.88"/>
+  <circle cx="43.5" cy="48.5" r="5.4" fill="url(#mintLeafF)"/>
+  <circle cx="54.2" cy="39.5" r="5.8" fill="url(#mintLeafF)"/>
+  <circle cx="65.8" cy="39.5" r="5.8" fill="url(#mintLeafF)"/>
+  <circle cx="76.5" cy="48.5" r="5.4" fill="url(#mintLeafF)"/>
+  <path d="M60 52.5C50.5 52.5 42.5 60.5 41.2 70.5C40.3 77.2 45.6 83 52.4 83H67.6C74.4 83 79.7 77.2 78.8 70.5C77.5 60.5 69.5 52.5 60 52.5Z" fill="url(#mintLeafF)"/>
+  <path d="M60 61.5V74.5M53.5 68H66.5" stroke="#065F46" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M60 15L61.8 19.5L66.5 21.2L61.8 23L60 27.5L58.2 23L53.5 21.2L58.2 19.5L60 15Z" fill="#FDE68A"/>
+
+  <!-- Professional Typography Lockup -->
+  <text x="134" y="54" fill="#0F291E" font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-0.6">WILD ANIMAL CARE</text>
+  <rect x="134" y="65" width="76" height="3" rx="1.5" fill="#15803D"/>
+  <rect x="215" y="65" width="24" height="3" rx="1.5" fill="#F59E0B"/>
+  <text x="134" y="88" fill="#4B5E54" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.6">RESCUE • SANCTUARY • AI CONSERVATION</text>
+</svg>
