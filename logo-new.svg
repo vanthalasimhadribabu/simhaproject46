@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="crestBg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="52%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="leafGlow" x1="34" y1="30" x2="94" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#6EE7B7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Circular Badge -->
+  <circle cx="64" cy="64" r="60" fill="url(#crestBg)"/>
+  <circle cx="64" cy="64" r="56.5" stroke="url(#goldRing)" stroke-width="3.2"/>
+  <circle cx="64" cy="64" r="49" stroke="#A7F3D0" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Botanical Wreath Accents -->
+  <path d="M27 78C23 64 28 49 39 41C38 54 35 66 27 78Z" fill="#34D399" fill-opacity="0.82"/>
+  <path d="M101 78C105 64 100 49 89 41C90 54 93 66 101 78Z" fill="#34D399" fill-opacity="0.82"/>
+  <path d="M34 92C42 101 53 105 64 105C75 105 86 101 94 92" stroke="url(#goldRing)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Wildlife Paw + Care Emblem -->
+  <ellipse cx="44" cy="48" rx="6" ry="7.5" transform="rotate(-18 44 48)" fill="url(#leafGlow)"/>
+  <ellipse cx="56.5" cy="39" rx="6" ry="8" transform="rotate(-6 56.5 39)" fill="url(#leafGlow)"/>
+  <ellipse cx="71.5" cy="39" rx="6" ry="8" transform="rotate(6 71.5 39)" fill="url(#leafGlow)"/>
+  <ellipse cx="84" cy="48" rx="6" ry="7.5" transform="rotate(18 84 48)" fill="url(#leafGlow)"/>
+
+  <!-- Central Shielded Pad with Sanctuary Care Cross -->
+  <path d="M64 53C52.5 53 43.5 62.5 42.2 73.5C41.3 81 47.4 87.5 55 87.5H73C80.6 87.5 86.7 81 85.8 73.5C84.5 62.5 75.5 53 64 53Z" fill="url(#leafGlow)"/>
+  <path d="M64 62.5V77.5M56.5 70H71.5" stroke="#065F46" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- North Star Accent -->
+  <path d="M64 15L66.2 20.5L72 22.5L66.2 24.5L64 30L61.8 24.5L56 22.5L61.8 20.5L64 15Z" fill="#FDE68A"/>
+</svg>
