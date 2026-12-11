@@ -81,10 +81,6 @@
         </div>
 
         <div class="topbar-right">
-          <button class="btn btn-emergency btn-sm" id="quickEmergencyBtn" title="Report Emergency">
-            <span class="pulse-dot white"></span>
-            <span>SOS Report</span>
-          </button>
           <button class="btn btn-primary btn-sm" id="quickRescueBtn">
             + Rescue Request
           </button>
@@ -98,6 +94,21 @@
           <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
             <span id="themeIcon">🌙</span>
           </button>
+          <div class="language-selector" id="languageSelector">
+            <button class="icon-btn language-button" id="languageButton" type="button" title="Change language" aria-label="Change language" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+              <span id="languageButtonLabel">EN</span>
+            </button>
+            <div class="language-menu hidden" id="languageMenu">
+              <button type="button" onclick="setHeaderLanguage('English')"><span>EN</span> English</button>
+              <button type="button" onclick="setHeaderLanguage('Hindi')"><span>हि</span> Hindi</button>
+              <button type="button" onclick="setHeaderLanguage('Telugu')"><span>తె</span> Telugu</button>
+              <button type="button" onclick="setHeaderLanguage('Tamil')"><span>த</span> Tamil</button>
+              <button type="button" onclick="setHeaderLanguage('Odia')"><span>ଓ</span> Odia</button>
+              <button type="button" onclick="setHeaderLanguage('Kannada')"><span>ಕ</span> Kannada</button>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="signInBtn" type="button">🔐 Sign In</button>
           <div class="user-chip" id="headerUserChip" title="Signed in as Command Director">
             <div class="avatar">DR</div>
             <div class="user-chip-info">

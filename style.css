@@ -438,6 +438,59 @@ h1, h2, h3, h4 {
   gap: 8px;
 }
 
+.language-selector {
+  position: relative;
+}
+
+.language-button {
+  width: auto;
+  min-width: 58px;
+  padding: 0 8px;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 150px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+}
+
+.language-menu button {
+  width: 100%;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 0 8px;
+  cursor: pointer;
+  font-size: 12px;
+  text-align: left;
+}
+
+.language-menu button:hover {
+  background: var(--bg-surface-2);
+}
+
+.language-menu button span {
+  width: 20px;
+  color: var(--brand);
+  font-weight: 800;
+  text-align: center;
+}
+
 .user-chip {
   display: flex;
   align-items: center;
@@ -842,15 +895,66 @@ h1, h2, h3, h4 {
   padding: 32px 30px 24px;
   margin-bottom: 22px;
   color: #ffffff;
-  background-image: linear-gradient(100deg, rgba(4, 24, 16, 0.90) 0%, rgba(6, 36, 24, 0.56) 54%, rgba(4, 24, 16, 0.78) 100%), url('dashboard-bg.jpg');
-  background-size: cover;
-  background-position: center 46%;
+  background: #041810 url('dashboard-bg.jpg') center 46% / cover no-repeat;
   border: 2px solid rgba(245, 158, 11, 0.45);
   box-shadow: 0 14px 36px rgba(4, 24, 16, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
   gap: 20px;
   overflow: hidden;
+}
+
+.hero-bg-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: -4%;
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: heroAnimalMotion 25s infinite ease-in-out;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(4, 24, 16, 0.90) 0%, rgba(6, 36, 24, 0.56) 54%, rgba(4, 24, 16, 0.78) 100%);
+}
+
+@keyframes heroAnimalMotion {
+  0% {
+    opacity: 0;
+    transform: scale(1.02) translate3d(-1.5%, 0, 0);
+  }
+  4% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0;
+    transform: scale(1.11) translate3d(1.5%, -1%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02) translate3d(-1.5%, 0, 0);
+  }
+}
+
+.title-board-main,
+.title-board-footer {
+  position: relative;
+  z-index: 2;
 }
 
 .title-board-main {
@@ -1699,4 +1803,31 @@ tbody tr:hover {
   .form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Rescue Box Animal Photos */
+.rescue-animal-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.rescue-animal-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.rescue-animal-thumb-lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }

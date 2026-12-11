@@ -1,5 +1,16 @@
 // Wild Animal Care — 15 Core Dashboard Modules
 
+function getRescueAnimalPhoto(r) {
+  if (r && r.photo) return r.photo;
+  const sp = String((r && r.species) || '').toLowerCase();
+  if (sp.includes('elephant')) return 'rescue-animals/elephant.jpg';
+  if (sp.includes('pangolin')) return 'rescue-animals/pangolin.jpg';
+  if (sp.includes('deer')) return 'rescue-animals/deer.jpg';
+  if (sp.includes('owl')) return 'rescue-animals/owl.jpg';
+  if (sp.includes('cobra') || sp.includes('snake')) return 'rescue-animals/cobra.jpg';
+  return '';
+}
+
 function renderDashboardOverview() {
   const openRescues = appState.rescueRequests.filter(r => !['Rescued', 'Closed'].includes(r.status)).length;
   const activeEmergencies = appState.emergencyReports.filter(e => e.status !== 'Resolved').length;
@@ -20,6 +31,14 @@ function renderDashboardOverview() {
 
   return `
     <div class="hero-wildlife-banner">
+      <div class="hero-bg-slider" aria-hidden="true">
+        <div class="hero-bg-slide" style="background-image:url('dashboard-bg.jpg');animation-delay:-1s;"></div>
+        <div class="hero-bg-slide" style="background-image:url('rescue-animals/elephant.jpg');animation-delay:-21s;"></div>
+        <div class="hero-bg-slide" style="background-image:url('rescue-animals/deer.jpg');animation-delay:-16s;"></div>
+        <div class="hero-bg-slide" style="background-image:url('rescue-animals/owl.jpg');animation-delay:-11s;"></div>
+        <div class="hero-bg-slide" style="background-image:url('rescue-animals/pangolin.jpg');animation-delay:-6s;"></div>
+      </div>
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
       <div class="title-board-main">
         <div class="title-board-brand">
           <img src="logo-emblem.jpg" alt="Wild Animal Care Emblem" class="title-board-logo" />
@@ -172,14 +191,25 @@ function renderDashboardOverview() {
           <table>
             <thead><tr><th>Case</th><th>Species &amp; Location</th><th>Urgency</th><th>Status</th></tr></thead>
             <tbody>
-              ${appState.rescueRequests.slice(0, 4).map(r => `
+              ${appState.rescueRequests.slice(0, 4).map(r => {
+                const photo = getRescueAnimalPhoto(r);
+                return `
                 <tr>
                   <td class="mono small">${esc(r.id)}</td>
-                  <td><strong>${esc(r.emoji)} ${esc(r.species)}</strong><div class="small muted">${esc(r.locationName)}</div></td>
+                  <td>
+                    <div class="rescue-animal-cell">
+                      ${photo ? `<img src="${esc(photo)}" alt="${esc(r.species)}" class="rescue-animal-thumb" />` : ''}
+                      <div>
+                        <strong>${esc(r.emoji)} ${esc(r.species)}</strong>
+                        <div class="small muted">${esc(r.locationName)}</div>
+                      </div>
+                    </div>
+                  </td>
                   <td><span class="pill ${statusPillClass(r.urgency)}">${esc(r.urgency)}</span></td>
                   <td><span class="pill ${statusPillClass(r.status)}">${esc(r.status)}</span></td>
                 </tr>
-              `).join('')}
+              `;
+              }).join('')}
             </tbody>
           </table>
         </div>
@@ -413,10 +443,19 @@ function renderRescueRequests() {
           <tbody>
             ${list.map(r => {
               const team = appState.rescueTeams.find(t => t.id === r.teamId);
+              const photo = getRescueAnimalPhoto(r);
               return `
                 <tr>
                   <td class="mono small">${esc(r.id)}<div class="muted">${esc(r.createdAt)}</div></td>
-                  <td><strong>${esc(r.emoji)} ${esc(r.species)} (${r.count})</strong><div class="small muted">${esc(r.notes)}</div></td>
+                  <td>
+                    <div class="rescue-animal-cell">
+                      ${photo ? `<img src="${esc(photo)}" alt="${esc(r.species)}" class="rescue-animal-thumb-lg" />` : ''}
+                      <div>
+                        <strong>${esc(r.emoji)} ${esc(r.species)} (${r.count})</strong>
+                        <div class="small muted">${esc(r.notes)}</div>
+                      </div>
+                    </div>
+                  </td>
                   <td><strong>${esc(r.locationName)}</strong><div class="mono small muted">${esc(r.coords)}</div></td>
                   <td>${esc(r.reporter)}<div class="small muted">${esc(r.phone)}</div></td>
                   <td><span class="pill ${statusPillClass(r.urgency)}">${esc(r.urgency)}</span></td>
@@ -940,6 +979,24 @@ function renderSettings() {
             <div class="form-field full"><label>Organization Name</label><input class="input" name="orgName" value="${esc(s.orgName)}" required /></div>
             <div class="form-field"><label>24/7 Rescue Hotline</label><input class="input" name="hotline" value="${esc(s.hotline)}" required /></div>
             <div class="form-field"><label>HQ Coordinates</label><input class="input mono" name="hqCoords" value="${esc(s.hqCoords)}" required /></div>
+            <div class="form-field full"><label>Primary Language</label>
+              <select name="primaryLanguage">
+                ${['English', 'Hindi', 'Telugu', 'Tamil', 'Odia', 'Kannada'].map(language => `
+                  <option value="${language}" ${(s.primaryLanguage || 'English') === language ? 'selected' : ''}>${language}</option>
+                `).join('')}
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Communication Languages</label>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12.5px">
+                ${['English', 'Hindi', 'Telugu', 'Tamil', 'Odia', 'Kannada'].map(language => `
+                  <label style="display:flex;align-items:center;gap:5px">
+                    <input type="checkbox" name="supportedLanguages" value="${language}" ${(s.supportedLanguages || []).includes(language) ? 'checked' : ''} />
+                    ${language}
+                  </label>
+                `).join('')}
+              </div>
+            </div>
             <div class="form-field full">
               <label>AI Animal ID Confidence Threshold: <strong id="confValLbl">${s.aiConfidenceThreshold}%</strong></label>
               <input type="range" min="60" max="98" value="${s.aiConfidenceThreshold}" name="aiConfidenceThreshold" oninput="document.getElementById('confValLbl').textContent=this.value+'%'" />

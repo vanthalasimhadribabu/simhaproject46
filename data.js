@@ -46,6 +46,8 @@ function createDefaultState() {
       orgName: 'Wild Animal Care Sanctuary',
       hotline: '+1 (800) 555-WILD',
       hqCoords: '26.5775° N, 93.1711° E',
+      primaryLanguage: 'English',
+      supportedLanguages: ['English', 'Hindi', 'Telugu', 'Tamil', 'Odia', 'Kannada'],
       aiConfidenceThreshold: 82,
       autoDispatchNearest: true,
       smsBroadcastEnabled: true,
@@ -71,11 +73,11 @@ function createDefaultState() {
       { id: 'ANM-207', name: 'Mina', species: 'Red Panda', scientific: 'Ailurus fulgens', category: 'Mammals', emoji: '🦊', age: '3 yrs', sex: 'Female', conservation: 'Endangered', health: 'Released', location: 'Bamboo Ridge Reserve', weight: '4.8 kg', notes: 'Successfully released with GPS tag #RP-88.' }
     ],
     rescueRequests: [
-      { id: 'REQ-401', species: 'Asian Elephant', emoji: '🐘', count: 1, urgency: 'Critical', status: 'En Route', reporter: 'Forest Outpost 7', phone: '+1 555-0148', locationName: 'Highway 14 Culvert', coords: '26.541°N, 93.112°E', x: 310, y: 245, teamId: 'TEAM-01', createdAt: '18 mins ago', notes: 'Juvenile stuck in mud trench near culvert.' },
-      { id: 'REQ-402', species: 'Indian Pangolin', emoji: '🦔', count: 1, urgency: 'High', status: 'Assigned', reporter: 'Villager Call (R. Das)', phone: '+1 555-0192', locationName: 'East Tea Estate Edge', coords: '26.602°N, 93.240°E', x: 740, y: 195, teamId: 'TEAM-03', createdAt: '42 mins ago', notes: 'Curled near fence; minor abrasions reported.' },
-      { id: 'REQ-403', species: 'Spotted Deer', emoji: '🦌', count: 2, urgency: 'Medium', status: 'Pending', reporter: 'Drone Unit #4', phone: 'AI-Sensor', locationName: 'Riverbend Marshland', coords: '26.512°N, 93.195°E', x: 560, y: 380, teamId: '', createdAt: '1 hr ago', notes: 'Stranded on silt island as river levels rise.' },
-      { id: 'REQ-404', species: 'Barn Owl', emoji: '🦉', count: 1, urgency: 'Low', status: 'Rescued', reporter: 'Maya S. (Citizen)', phone: '+1 555-0114', locationName: 'Greenwood Ranger Gate', coords: '26.588°N, 93.149°E', x: 430, y: 165, teamId: 'TEAM-02', createdAt: '3 hrs ago', notes: 'Disoriented by storm; safely crated to Aviary.' },
-      { id: 'REQ-405', species: 'King Cobra', emoji: '🐍', count: 1, urgency: 'High', status: 'Pending', reporter: 'Eco-Lodge Staff', phone: '+1 555-0177', locationName: 'Bamboo Valley Cabin 3', coords: '26.495°N, 93.268°E', x: 820, y: 420, teamId: '', createdAt: '26 mins ago', notes: 'Entered storage shed; safe relocation needed.' }
+      { id: 'REQ-401', species: 'Asian Elephant', emoji: '🐘', photo: 'rescue-animals/elephant.jpg', count: 1, urgency: 'Critical', status: 'En Route', reporter: 'Forest Outpost 7', phone: '+1 555-0148', locationName: 'Highway 14 Culvert', coords: '26.541°N, 93.112°E', x: 310, y: 245, teamId: 'TEAM-01', createdAt: '18 mins ago', notes: 'Juvenile stuck in mud trench near culvert.' },
+      { id: 'REQ-402', species: 'Indian Pangolin', emoji: '🦔', photo: 'rescue-animals/pangolin.jpg', count: 1, urgency: 'High', status: 'Assigned', reporter: 'Villager Call (R. Das)', phone: '+1 555-0192', locationName: 'East Tea Estate Edge', coords: '26.602°N, 93.240°E', x: 740, y: 195, teamId: 'TEAM-03', createdAt: '42 mins ago', notes: 'Curled near fence; minor abrasions reported.' },
+      { id: 'REQ-403', species: 'Spotted Deer', emoji: '🦌', photo: 'rescue-animals/deer.jpg', count: 2, urgency: 'Medium', status: 'Pending', reporter: 'Drone Unit #4', phone: 'AI-Sensor', locationName: 'Riverbend Marshland', coords: '26.512°N, 93.195°E', x: 560, y: 380, teamId: '', createdAt: '1 hr ago', notes: 'Stranded on silt island as river levels rise.' },
+      { id: 'REQ-404', species: 'Barn Owl', emoji: '🦉', photo: 'rescue-animals/owl.jpg', count: 1, urgency: 'Low', status: 'Rescued', reporter: 'Maya S. (Citizen)', phone: '+1 555-0114', locationName: 'Greenwood Ranger Gate', coords: '26.588°N, 93.149°E', x: 430, y: 165, teamId: 'TEAM-02', createdAt: '3 hrs ago', notes: 'Disoriented by storm; safely crated to Aviary.' },
+      { id: 'REQ-405', species: 'King Cobra', emoji: '🐍', photo: 'rescue-animals/cobra.jpg', count: 1, urgency: 'High', status: 'Pending', reporter: 'Eco-Lodge Staff', phone: '+1 555-0177', locationName: 'Bamboo Valley Cabin 3', coords: '26.495°N, 93.268°E', x: 820, y: 420, teamId: '', createdAt: '26 mins ago', notes: 'Entered storage shed; safe relocation needed.' }
     ],
     emergencyReports: [
       { id: 'EMG-901', title: 'Brushfire Approaching Tiger Corridor', severity: 'CRITICAL', zone: 'North Pine Ridge', coords: '26.625°N, 93.155°E', x: 465, y: 110, affectedSpecies: 'Bengal Tiger, Barking Deer', status: 'Active', reportedBy: 'Thermal Sat-AI', timeAgo: '9 mins ago', channels: ['SMS Rangers', 'Siren/Radio', 'Drone Recon'], slaMins: 14 },

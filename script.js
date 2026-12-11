@@ -66,6 +66,419 @@ function applyTheme() {
   if (icon) icon.textContent = appState.theme === 'dark' ? '☀️' : '🌙';
 }
 
+const I18N = {
+  Hindi: {
+    'Wild Animal Care': 'वन्यजीव देखभाल',
+    'Rescue & AI Command': 'रेस्क्यू और एआई कमांड',
+    'Telemetry Online': 'टेलीमेट्री ऑनलाइन',
+    'Core Dashboard Options': 'मुख्य डैशबोर्ड विकल्प',
+    'Advanced AI Features': 'उन्नत एआई सुविधाएं',
+    'Dashboard Overview': 'डैशबोर्ड अवलोकन',
+    'User Management': 'उपयोगकर्ता प्रबंधन',
+    'Animal Management': 'पशु प्रबंधन',
+    'Rescue Requests': 'रेस्क्यू अनुरोध',
+    'Emergency Report': 'आपातकालीन रिपोर्ट',
+    'Hunting Reports': 'शिकार रिपोर्ट',
+    'Volunteer Management': 'स्वयंसेवक प्रबंधन',
+    'Rescue Team Management': 'रेस्क्यू टीम प्रबंधन',
+    'Donation Management': 'दान प्रबंधन',
+    'Medical Records': 'चिकित्सा रिकॉर्ड',
+    'Location Management': 'स्थान प्रबंधन',
+    'Notifications': 'सूचनाएं',
+    'Reports & Analytics': 'रिपोर्ट और विश्लेषण',
+    'Feedback': 'प्रतिक्रिया',
+    'Settings': 'सेटिंग्स',
+    'AI Animal Identification': 'एआई पशु पहचान',
+    'Live Rescue Map': 'लाइव रेस्क्यू मैप',
+    'Rescue Locations Map': 'रेस्क्यू स्थान मैप',
+    'Emergency Notification': 'आपातकालीन सूचना',
+    'AI Analytics': 'एआई एनालिटिक्स',
+    'Operations': 'संचालन',
+    'Care & Rehab': 'देखभाल और पुनर्वास',
+    'Field Rescue': 'फील्ड रेस्क्यू',
+    'Anti-Poaching': 'शिकार-रोधी',
+    'People & Teams': 'लोग और टीमें',
+    'Finance': 'वित्त',
+    'Zones': 'क्षेत्र',
+    'System': 'सिस्टम',
+    'Insights': 'अंतर्दृष्टि',
+    'Community': 'समुदाय',
+    'Advanced AI': 'उन्नत एआई',
+    'SOS Report': 'एसओएस रिपोर्ट',
+    '+ Rescue Request': '+ रेस्क्यू अनुरोध',
+    'Sign In': 'साइन इन',
+    'Sign Out': 'साइन आउट',
+    'Search species, rescues, reports, volunteers, locations...': 'प्रजाति, रेस्क्यू, रिपोर्ट, स्वयंसेवक, स्थान खोजें...',
+    'Active Rescue Requests': 'सक्रिय रेस्क्यू अनुरोध',
+    'Animals Under Care': 'देखभाल में पशु',
+    'Active Emergencies': 'सक्रिय आपात स्थितियां',
+    'Donation Pool': 'दान कोष',
+    'Live Rescue Queue': 'लाइव रेस्क्यू कतार',
+    'Recent AI & Field Alerts': 'हालिया एआई और फील्ड अलर्ट',
+    'WILD ANIMAL CARE': 'वन्यजीव देखभाल'
+  },
+  Telugu: {
+    'Wild Animal Care': 'వన్యప్రాణి సంరక్షణ',
+    'Rescue & AI Command': 'రెస్క్యూ & AI కమాండ్',
+    'Telemetry Online': 'టెలిమెట్రీ ఆన్‌లైన్',
+    'Core Dashboard Options': 'ప్రధాన డాష్‌బోర్డ్ ఎంపికలు',
+    'Advanced AI Features': 'అధునాతన AI ఫీచర్లు',
+    'Dashboard Overview': 'డాష్‌బోర్డ్ అవలోకనం',
+    'User Management': 'వినియోగదారుల నిర్వహణ',
+    'Animal Management': 'జంతువుల నిర్వహణ',
+    'Rescue Requests': 'రెస్క్యూ అభ్యర్థనలు',
+    'Emergency Report': 'అత్యవసర నివేదిక',
+    'Hunting Reports': 'వేట నివేదికలు',
+    'Volunteer Management': 'వాలంటీర్ నిర్వహణ',
+    'Rescue Team Management': 'రెస్క్యూ టీమ్ నిర్వహణ',
+    'Donation Management': 'విరాళాల నిర్వహణ',
+    'Medical Records': 'వైద్య రికార్డులు',
+    'Location Management': 'ప్రాంతాల నిర్వహణ',
+    'Notifications': 'నోటిఫికేషన్లు',
+    'Reports & Analytics': 'నివేదికలు & విశ్లేషణ',
+    'Feedback': 'అభిప్రాయం',
+    'Settings': 'సెట్టింగ్‌లు',
+    'AI Animal Identification': 'AI జంతు గుర్తింపు',
+    'Live Rescue Map': 'లైవ్ రెస్క్యూ మ్యాప్',
+    'Rescue Locations Map': 'రెస్క్యూ స్థానాల మ్యాప్',
+    'Emergency Notification': 'అత్యవసర నోటిఫికేషన్',
+    'AI Analytics': 'AI విశ్లేషణ',
+    'Operations': 'కార్యకలాపాలు',
+    'Care & Rehab': 'సంరక్షణ & పునరావాసం',
+    'Field Rescue': 'ఫీల్డ్ రెస్క్యూ',
+    'Anti-Poaching': 'వేట నిరోధక',
+    'People & Teams': 'వ్యక్తులు & బృందాలు',
+    'Finance': 'ఆర్థికం',
+    'Zones': 'మండలాలు',
+    'System': 'సిస్టమ్',
+    'Insights': 'విశ్లేషణలు',
+    'Community': 'కమ్యూనిటీ',
+    'Advanced AI': 'అధునాతన AI',
+    'SOS Report': 'SOS నివేదిక',
+    '+ Rescue Request': '+ రెస్క్యూ అభ్యర్థన',
+    'Sign In': 'సైన్ ఇన్',
+    'Sign Out': 'సైన్ అవుట్',
+    'Search species, rescues, reports, volunteers, locations...': 'జాతులు, రెస్క్యూలు, నివేదికలు, వాలంటీర్లు, ప్రాంతాలను వెతకండి...',
+    'Active Rescue Requests': 'క్రియాశీల రెస్క్యూ అభ్యర్థనలు',
+    'Animals Under Care': 'సంరక్షణలో ఉన్న జంతువులు',
+    'Active Emergencies': 'క్రియాశీల అత్యవసర పరిస్థితులు',
+    'Donation Pool': 'విరాళాల నిధి',
+    'Live Rescue Queue': 'లైవ్ రెస్క్యూ క్యూ',
+    'Recent AI & Field Alerts': 'తాజా AI & ఫీల్డ్ అలర్ట్‌లు',
+    'WILD ANIMAL CARE': 'వన్యప్రాణి సంరక్షణ'
+  },
+  Tamil: {
+    'Wild Animal Care': 'வனவிலங்கு பராமரிப்பு',
+    'Rescue & AI Command': 'மீட்பு & AI கட்டளை',
+    'Telemetry Online': 'டெலிமெட்ரி ஆன்லைன்',
+    'Core Dashboard Options': 'முதன்மை டாஷ்போர்டு விருப்பங்கள்',
+    'Advanced AI Features': 'மேம்பட்ட AI அம்சங்கள்',
+    'Dashboard Overview': 'டாஷ்போர்டு கண்ணோட்டம்',
+    'User Management': 'பயனர் மேலாண்மை',
+    'Animal Management': 'விலங்கு மேலாண்மை',
+    'Rescue Requests': 'மீட்பு கோரிக்கைகள்',
+    'Emergency Report': 'அவசர அறிக்கை',
+    'Hunting Reports': 'வேட்டை அறிக்கைகள்',
+    'Volunteer Management': 'தன்னார்வலர் மேலாண்மை',
+    'Rescue Team Management': 'மீட்புக் குழு மேலாண்மை',
+    'Donation Management': 'நன்கொடை மேலாண்மை',
+    'Medical Records': 'மருத்துவ பதிவுகள்',
+    'Location Management': 'இட மேலாண்மை',
+    'Notifications': 'அறிவிப்புகள்',
+    'Reports & Analytics': 'அறிக்கைகள் & பகுப்பாய்வு',
+    'Feedback': 'கருத்து',
+    'Settings': 'அமைப்புகள்',
+    'AI Animal Identification': 'AI விலங்கு அடையாளம்',
+    'Live Rescue Map': 'நேரடி மீட்பு வரைபடம்',
+    'Rescue Locations Map': 'மீட்பு இடங்களின் வரைபடம்',
+    'Emergency Notification': 'அவசர அறிவிப்பு',
+    'AI Analytics': 'AI பகுப்பாய்வு',
+    'Operations': 'செயல்பாடுகள்',
+    'Care & Rehab': 'பராமரிப்பு & மறுவாழ்வு',
+    'Field Rescue': 'கள மீட்பு',
+    'Anti-Poaching': 'வேட்டைத் தடுப்பு',
+    'People & Teams': 'மக்கள் & குழுக்கள்',
+    'Finance': 'நிதி',
+    'Zones': 'மண்டலங்கள்',
+    'System': 'அமைப்பு',
+    'Insights': 'தகவல்கள்',
+    'Community': 'சமூகம்',
+    'Advanced AI': 'மேம்பட்ட AI',
+    'SOS Report': 'SOS அறிக்கை',
+    '+ Rescue Request': '+ மீட்பு கோரிக்கை',
+    'Sign In': 'உள்நுழைக',
+    'Sign Out': 'வெளியேறு',
+    'Search species, rescues, reports, volunteers, locations...': 'இனங்கள், மீட்புகள், அறிக்கைகள், தன்னார்வலர்கள், இடங்களைத் தேடுங்கள்...',
+    'Active Rescue Requests': 'செயலில் உள்ள மீட்பு கோரிக்கைகள்',
+    'Animals Under Care': 'பராமரிப்பில் உள்ள விலங்குகள்',
+    'Active Emergencies': 'செயலில் உள்ள அவசரநிலைகள்',
+    'Donation Pool': 'நன்கொடை நிதி',
+    'Live Rescue Queue': 'நேரடி மீட்பு வரிசை',
+    'Recent AI & Field Alerts': 'சமீபத்திய AI & கள எச்சரிக்கைகள்',
+    'WILD ANIMAL CARE': 'வனவிலங்கு பராமரிப்பு'
+  },
+  Odia: {
+    'Wild Animal Care': 'ବନ୍ୟପ୍ରାଣୀ ସୁରକ୍ଷା',
+    'Rescue & AI Command': 'ଉଦ୍ଧାର ଏବଂ AI କମାଣ୍ଡ',
+    'Telemetry Online': 'ଟେଲିମେଟ୍ରି ଅନଲାଇନ୍',
+    'Core Dashboard Options': 'ମୁଖ୍ୟ ଡ୍ୟାସବୋର୍ଡ ବିକଳ୍ପ',
+    'Advanced AI Features': 'ଉନ୍ନତ AI ବୈଶିଷ୍ଟ୍ୟ',
+    'Dashboard Overview': 'ଡ୍ୟାସବୋର୍ଡ ସାରାଂଶ',
+    'User Management': 'ବ୍ୟବହାରକାରୀ ପରିଚାଳନା',
+    'Animal Management': 'ପ୍ରାଣୀ ପରିଚାଳନା',
+    'Rescue Requests': 'ଉଦ୍ଧାର ଅନୁରୋଧ',
+    'Emergency Report': 'ଜରୁରୀକାଳୀନ ରିପୋର୍ଟ',
+    'Hunting Reports': 'ଶିକାର ରିପୋର୍ଟ',
+    'Volunteer Management': 'ସ୍ୱେଚ୍ଛାସେବୀ ପରିଚାଳନା',
+    'Rescue Team Management': 'ଉଦ୍ଧାର ଦଳ ପରିଚାଳନା',
+    'Donation Management': 'ଦାନ ପରିଚାଳନା',
+    'Medical Records': 'ଚିକିତ୍ସା ରେକର୍ଡ',
+    'Location Management': 'ସ୍ଥାନ ପରିଚାଳନା',
+    'Notifications': 'ସୂଚନା',
+    'Reports & Analytics': 'ରିପୋର୍ଟ ଏବଂ ବିଶ୍ଳେଷଣ',
+    'Feedback': 'ମତାମତ',
+    'Settings': 'ସେଟିଂସ୍',
+    'AI Animal Identification': 'AI ପ୍ରାଣୀ ଚିହ୍ନଟ',
+    'Live Rescue Map': 'ଲାଇଭ୍ ଉଦ୍ଧାର ମାନଚିତ୍ର',
+    'Rescue Locations Map': 'ଉଦ୍ଧାର ସ୍ଥାନ ମାନଚିତ୍ର',
+    'Emergency Notification': 'ଜରୁରୀକାଳୀନ ସୂଚନା',
+    'AI Analytics': 'AI ବିଶ୍ଳେଷଣ',
+    'Operations': 'କାର୍ଯ୍ୟକଳାପ',
+    'Care & Rehab': 'ଯତ୍ନ ଏବଂ ପୁନର୍ବାସ',
+    'Field Rescue': 'କ୍ଷେତ୍ର ଉଦ୍ଧାର',
+    'Anti-Poaching': 'ଶିକାର ନିରୋଧୀ',
+    'People & Teams': 'ଲୋକ ଏବଂ ଦଳ',
+    'Finance': 'ଅର୍ଥ',
+    'Zones': 'ଅଞ୍ଚଳ',
+    'System': 'ସିଷ୍ଟମ୍',
+    'Insights': 'ତଥ୍ୟ',
+    'Community': 'ସମ୍ପ୍ରଦାୟ',
+    'Advanced AI': 'ଉନ୍ନତ AI',
+    'SOS Report': 'SOS ରିପୋର୍ଟ',
+    '+ Rescue Request': '+ ଉଦ୍ଧାର ଅନୁରୋଧ',
+    'Sign In': 'ସାଇନ୍ ଇନ୍',
+    'Sign Out': 'ସାଇନ୍ ଆଉଟ୍',
+    'Search species, rescues, reports, volunteers, locations...': 'ପ୍ରଜାତି, ଉଦ୍ଧାର, ରିପୋର୍ଟ, ସ୍ୱେଚ୍ଛାସେବୀ, ସ୍ଥାନ ଖୋଜନ୍ତୁ...',
+    'Active Rescue Requests': 'ସକ୍ରିୟ ଉଦ୍ଧାର ଅନୁରୋଧ',
+    'Animals Under Care': 'ଯତ୍ନରେ ଥିବା ପ୍ରାଣୀ',
+    'Active Emergencies': 'ସକ୍ରିୟ ଜରୁରୀକାଳୀନ ସ୍ଥିତି',
+    'Donation Pool': 'ଦାନ ପାଣ୍ଠି',
+    'Live Rescue Queue': 'ଲାଇଭ୍ ଉଦ୍ଧାର ଧାଡ଼ି',
+    'Recent AI & Field Alerts': 'ସାମ୍ପ୍ରତିକ AI ଏବଂ କ୍ଷେତ୍ର ସତର୍କତା',
+    'WILD ANIMAL CARE': 'ବନ୍ୟପ୍ରାଣୀ ସୁରକ୍ଷା'
+  },
+  Kannada: {
+    'Wild Animal Care': 'ವನ್ಯಜೀವಿ ಆರೈಕೆ',
+    'Rescue & AI Command': 'ರಕ್ಷಣಾ ಮತ್ತು AI ಕಮಾಂಡ್',
+    'Telemetry Online': 'ಟೆಲಿಮೆಟ್ರಿ ಆನ್‌ಲೈನ್',
+    'Core Dashboard Options': 'ಮುಖ್ಯ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಆಯ್ಕೆಗಳು',
+    'Advanced AI Features': 'ಸುಧಾರಿತ AI ವೈಶಿಷ್ಟ್ಯಗಳು',
+    'Dashboard Overview': 'ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಅವಲೋಕನ',
+    'User Management': 'ಬಳಕೆದಾರರ ನಿರ್ವಹಣೆ',
+    'Animal Management': 'ಪ್ರಾಣಿಗಳ ನಿರ್ವಹಣೆ',
+    'Rescue Requests': 'ರಕ್ಷಣಾ ವಿನಂತಿಗಳು',
+    'Emergency Report': 'ತುರ್ತು ವರದಿ',
+    'Hunting Reports': 'ಬೇಟೆ ವರದಿಗಳು',
+    'Volunteer Management': 'ಸ್ವಯಂಸೇವಕರ ನಿರ್ವಹಣೆ',
+    'Rescue Team Management': 'ರಕ್ಷಣಾ ತಂಡದ ನಿರ್ವಹಣೆ',
+    'Donation Management': 'ದೇಣಿಗೆ ನಿರ್ವಹಣೆ',
+    'Medical Records': 'ವೈದ್ಯಕೀಯ ದಾಖಲೆಗಳು',
+    'Location Management': 'ಸ್ಥಳ ನಿರ್ವಹಣೆ',
+    'Notifications': 'ಅಧಿಸೂಚನೆಗಳು',
+    'Reports & Analytics': 'ವರದಿಗಳು ಮತ್ತು ವಿಶ್ಲೇಷಣೆ',
+    'Feedback': 'ಪ್ರತಿಕ್ರಿಯೆ',
+    'Settings': 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'AI Animal Identification': 'AI ಪ್ರಾಣಿ ಗುರುತಿಸುವಿಕೆ',
+    'Live Rescue Map': 'ಲೈವ್ ರಕ್ಷಣಾ ನಕ್ಷೆ',
+    'Rescue Locations Map': 'ರಕ್ಷಣಾ ಸ್ಥಳಗಳ ನಕ್ಷೆ',
+    'Emergency Notification': 'ತುರ್ತು ಅಧಿಸೂಚನೆ',
+    'AI Analytics': 'AI ವಿಶ್ಲೇಷಣೆ',
+    'Operations': 'ಕಾರ್ಯಾಚರಣೆಗಳು',
+    'Care & Rehab': 'ಆರೈಕೆ ಮತ್ತು ಪುನರ್ವಸತಿ',
+    'Field Rescue': 'ಕ್ಷೇತ್ರ ರಕ್ಷಣೆ',
+    'Anti-Poaching': 'ಬೇಟೆ ತಡೆ',
+    'People & Teams': 'ಜನರು ಮತ್ತು ತಂಡಗಳು',
+    'Finance': 'ಹಣಕಾಸು',
+    'Zones': 'ವಲಯಗಳು',
+    'System': 'ಸಿಸ್ಟಮ್',
+    'Insights': 'ಒಳನೋಟಗಳು',
+    'Community': 'ಸಮುದಾಯ',
+    'Advanced AI': 'ಸುಧಾರಿತ AI',
+    'SOS Report': 'SOS ವರದಿ',
+    '+ Rescue Request': '+ ರಕ್ಷಣಾ ವಿನಂತಿ',
+    'Sign In': 'ಸೈನ್ ಇನ್',
+    'Sign Out': 'ಸೈನ್ ಔಟ್',
+    'Search species, rescues, reports, volunteers, locations...': 'ಪ್ರಭೇದಗಳು, ರಕ್ಷಣೆಗಳು, ವರದಿಗಳು, ಸ್ವಯಂಸೇವಕರು, ಸ್ಥಳಗಳನ್ನು ಹುಡುಕಿ...',
+    'Active Rescue Requests': 'ಸಕ್ರಿಯ ರಕ್ಷಣಾ ವಿನಂತಿಗಳು',
+    'Animals Under Care': 'ಆರೈಕೆಯಲ್ಲಿರುವ ಪ್ರಾಣಿಗಳು',
+    'Active Emergencies': 'ಸಕ್ರಿಯ ತುರ್ತು ಪರಿಸ್ಥಿತಿಗಳು',
+    'Donation Pool': 'ದೇಣಿಗೆ ನಿಧಿ',
+    'Live Rescue Queue': 'ಲೈವ್ ರಕ್ಷಣಾ ಸರತಿ',
+    'Recent AI & Field Alerts': 'ಇತ್ತೀಚಿನ AI ಮತ್ತು ಕ್ಷೇತ್ರ ಎಚ್ಚರಿಕೆಗಳು',
+    'WILD ANIMAL CARE': 'ವನ್ಯಜೀವಿ ಆರೈಕೆ'
+  }
+};
+
+function t(text) {
+  const language = appState?.settings?.primaryLanguage || 'English';
+  if (language === 'English') return text;
+  return (I18N[language] && I18N[language][text]) || text;
+}
+
+function applyLanguage() {
+  const languageCodes = {
+    English: 'en',
+    Hindi: 'hi',
+    Telugu: 'te',
+    Tamil: 'ta',
+    Odia: 'or',
+    Kannada: 'kn'
+  };
+  const language = appState.settings.primaryLanguage || 'English';
+  document.documentElement.setAttribute('lang', languageCodes[language] || 'en');
+
+  const languageLabels = {
+    English: 'EN',
+    Hindi: 'हि',
+    Telugu: 'తె',
+    Tamil: 'த',
+    Odia: 'ଓ',
+    Kannada: 'ಕ'
+  };
+  const label = document.getElementById('languageButtonLabel');
+  if (label) label.textContent = languageLabels[language] || 'EN';
+
+  // Translate static navbar & sidebar chrome
+  const brandTitle = document.querySelector('.brand-title');
+  if (brandTitle) brandTitle.textContent = t('Wild Animal Care');
+  const brandSub = document.querySelector('.brand-sub');
+  if (brandSub) brandSub.textContent = t('Rescue & AI Command');
+  const statusStrong = document.querySelector('.status-meta strong');
+  if (statusStrong) statusStrong.textContent = t('Telemetry Online');
+  const breadcrumbBrand = document.querySelector('.breadcrumb span:first-child');
+  if (breadcrumbBrand) breadcrumbBrand.textContent = t('Wild Animal Care');
+
+  const searchInput = document.getElementById('globalSearchInput');
+  if (searchInput) searchInput.placeholder = t('Search species, rescues, reports, volunteers, locations...');
+
+  const rescueBtn = document.getElementById('quickRescueBtn');
+  if (rescueBtn) rescueBtn.textContent = t('+ Rescue Request');
+
+  updateAuthUI();
+
+  // Highlight active language in menu
+  document.querySelectorAll('#languageMenu button').forEach(btn => {
+    const isSelected = btn.textContent.trim().endsWith(language);
+    btn.style.background = isSelected ? 'var(--brand-soft)' : '';
+    btn.style.fontWeight = isSelected ? '700' : '';
+  });
+}
+
+function toggleLanguageMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById('languageMenu');
+  const button = document.getElementById('languageButton');
+  if (!menu || !button) return;
+  const isOpen = !menu.classList.contains('hidden');
+  menu.classList.toggle('hidden', isOpen);
+  button.setAttribute('aria-expanded', String(!isOpen));
+}
+
+function setHeaderLanguage(language) {
+  appState.settings.primaryLanguage = language;
+  saveState();
+  renderApp();
+  applyLanguage();
+  const menu = document.getElementById('languageMenu');
+  const button = document.getElementById('languageButton');
+  if (menu) menu.classList.add('hidden');
+  if (button) button.setAttribute('aria-expanded', 'false');
+  showToast(`Language changed to ${language}.`);
+}
+
+function updateAuthUI() {
+  const btn = document.getElementById('signInBtn');
+  const chip = document.getElementById('headerUserChip');
+  const user = appState.currentUser;
+  if (btn) {
+    btn.textContent = user ? `🚪 ${t('Sign Out')}` : `🔐 ${t('Sign In')}`;
+    btn.title = user ? `Signed in as ${user.name}` : 'Sign in to Wild Animal Care';
+  }
+  if (chip) {
+    const nameEl = chip.querySelector('.user-chip-info strong');
+    const roleEl = chip.querySelector('.user-chip-info span');
+    const avatarEl = chip.querySelector('.avatar');
+    if (user) {
+      if (nameEl) nameEl.textContent = user.name;
+      if (roleEl) roleEl.textContent = user.role;
+      if (avatarEl) avatarEl.textContent = getInitials(user.name);
+      chip.title = `Signed in as ${user.name} (${user.role})`;
+    } else {
+      if (nameEl) nameEl.textContent = 'Dr. Maya Lin';
+      if (roleEl) roleEl.textContent = 'Chief Director';
+      if (avatarEl) avatarEl.textContent = 'DR';
+      chip.title = 'Guest / Demo Mode';
+    }
+  }
+}
+
+function handleAuthButtonClick() {
+  if (appState.currentUser) {
+    appState.currentUser = null;
+    saveState();
+    updateAuthUI();
+    showToast('Signed out successfully.');
+  } else {
+    openSignInModal();
+  }
+}
+
+function openSignInModal() {
+  openModal('Sign In — Wild Animal Care', `
+    <form class="form-grid" onsubmit="submitSignIn(event)">
+      <div class="form-field full">
+        <label>Full Name / Officer Name *</label>
+        <input class="input" name="name" required placeholder="e.g. Dr. Maya Lin" value="Dr. Maya Lin" />
+      </div>
+      <div class="form-field full">
+        <label>Email Address *</label>
+        <input class="input" type="email" name="email" required placeholder="director@wildanimalcare.org" />
+      </div>
+      <div class="form-field">
+        <label>Password *</label>
+        <input class="input" type="password" name="password" required minlength="4" placeholder="••••••••" />
+      </div>
+      <div class="form-field">
+        <label>Role</label>
+        <select class="input" name="role">
+          <option>Chief Director</option>
+          <option>Wildlife Vet</option>
+          <option>Field Ranger</option>
+          <option>Dispatcher</option>
+          <option>Volunteer</option>
+        </select>
+      </div>
+      <div class="form-field full" style="display:flex;justify-content:flex-end;gap:10px;margin-top:6px">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">🔐 Sign In</button>
+      </div>
+    </form>
+  `);
+}
+
+function submitSignIn(e) {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = String(fd.get('name') || '').trim() || 'Dr. Maya Lin';
+  const email = String(fd.get('email') || '').trim();
+  const role = String(fd.get('role') || 'Chief Director');
+  appState.currentUser = { name, email, role, signedInAt: new Date().toISOString() };
+  saveState();
+  closeModal();
+  updateAuthUI();
+  showToast(`Welcome, ${name} (${role})!`);
+}
+
 function toggleTheme() {
   appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
   saveState();
@@ -77,7 +490,7 @@ function renderSidebar() {
   const container = document.getElementById('sidebarNav');
   container.innerHTML = NAV_CONFIG.map(group => `
     <div class="nav-group-label">
-      <span>${esc(group.section)}</span>
+      <span>${esc(t(group.section))}</span>
       <span class="${group.ai ? 'ai-pill' : ''}">${esc(group.tag)}</span>
     </div>
     ${group.items.map(item => {
@@ -86,7 +499,7 @@ function renderSidebar() {
       return `
         <button class="nav-item ${group.ai ? 'ai-item' : ''} ${active ? 'active' : ''}" onclick="navigateTo('${item.id}')">
           <span class="nav-icon">${item.icon}</span>
-          <span class="nav-label">${esc(item.label)}</span>
+          <span class="nav-label">${esc(t(item.label))}</span>
           ${badge > 0 ? `<span class="nav-badge ${item.badgeType || ''}">${badge}</span>` : ''}
           ${item.aiPill ? `<span class="nav-badge ai">${item.aiPill}</span>` : ''}
         </button>
@@ -105,8 +518,8 @@ function renderHeaderAndTicker() {
     const found = g.items.find(i => i.id === appState.activeRoute);
     if (found) { activeMeta = found; break; }
   }
-  document.getElementById('headerTitle').textContent = activeMeta.label;
-  document.getElementById('headerSectionTag').textContent = activeMeta.group;
+  document.getElementById('headerTitle').textContent = t(activeMeta.label);
+  document.getElementById('headerSectionTag').textContent = t(activeMeta.group);
 
   const unread = getBadgeCount('unreadNotifs');
   const badgeEl = document.getElementById('headerNotifCount');
@@ -156,7 +569,17 @@ function renderContent() {
   };
 
   const renderer = routes[appState.activeRoute] || renderDashboardOverview;
-  document.getElementById('mainContent').innerHTML = renderer();
+  const mainEl = document.getElementById('mainContent');
+  mainEl.innerHTML = renderer();
+
+  // Translate key dashboard headings & KPI labels when non-English is active
+  if ((appState.settings.primaryLanguage || 'English') !== 'English') {
+    mainEl.querySelectorAll('.title-board-heading, .kpi-top span, .card-header h3, .section-banner h2').forEach(el => {
+      const txt = el.textContent.trim();
+      const translated = t(txt);
+      if (translated !== txt) el.textContent = translated;
+    });
+  }
 }
 
 function renderApp() {
@@ -657,11 +1080,14 @@ function saveSettingsForm(e) {
   appState.settings.orgName = fd.get('orgName');
   appState.settings.hotline = fd.get('hotline');
   appState.settings.hqCoords = fd.get('hqCoords');
+  appState.settings.primaryLanguage = fd.get('primaryLanguage');
+  appState.settings.supportedLanguages = fd.getAll('supportedLanguages');
   appState.settings.aiConfidenceThreshold = Number(fd.get('aiConfidenceThreshold'));
   appState.settings.autoDispatchNearest = fd.has('autoDispatchNearest');
   appState.settings.smsBroadcastEnabled = fd.has('smsBroadcastEnabled');
   appState.settings.poachingAcousticAlerts = fd.has('poachingAcousticAlerts');
   saveState();
+  applyLanguage();
   renderApp();
   showToast('Settings saved.');
 }
@@ -946,6 +1372,7 @@ setInterval(() => {
 // Boot
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme();
+  applyLanguage();
   renderApp();
   setupGlobalSearch();
 
@@ -953,9 +1380,18 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('sidebarCloseBtn').addEventListener('click', closeMobileSidebar);
   document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
   document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+  document.getElementById('languageButton').addEventListener('click', toggleLanguageMenu);
+  document.addEventListener('click', (e) => {
+    const selector = document.getElementById('languageSelector');
+    if (selector && !selector.contains(e.target)) {
+      document.getElementById('languageMenu').classList.add('hidden');
+      document.getElementById('languageButton').setAttribute('aria-expanded', 'false');
+    }
+  });
   document.getElementById('headerNotifBtn').addEventListener('click', () => navigateTo('notification'));
   document.getElementById('quickRescueBtn').addEventListener('click', () => openRescueModal());
-  document.getElementById('quickEmergencyBtn').addEventListener('click', () => openEmergencyModal());
+  document.getElementById('signInBtn').addEventListener('click', handleAuthButtonClick);
+  updateAuthUI();
   document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
   document.getElementById('modalOverlay').addEventListener('click', (e) => {
     if (e.target.id === 'modalOverlay') closeModal();
