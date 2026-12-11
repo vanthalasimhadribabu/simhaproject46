@@ -528,25 +528,6 @@ h1, h2, h3, h4 {
   color: var(--text-muted);
 }
 
-/* Emergency Ticker */
-.emergency-ticker {
-  background: linear-gradient(90deg, #991b1b, #dc2626);
-  color: #ffffff;
-  padding: 8px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 13px;
-}
-
-.emergency-ticker .ticker-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 500;
-}
-
 /* Content Area */
 .content-area {
   padding: 22px 24px 36px;

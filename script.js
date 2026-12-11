@@ -525,23 +525,6 @@ function renderHeaderAndTicker() {
   const badgeEl = document.getElementById('headerNotifCount');
   badgeEl.textContent = unread;
   badgeEl.style.display = unread > 0 ? 'grid' : 'none';
-
-  const critical = appState.emergencyReports.filter(e => e.status !== 'Resolved' && e.severity === 'CRITICAL');
-  const ticker = document.getElementById('emergencyTicker');
-  if (critical.length > 0) {
-    ticker.classList.remove('hidden');
-    ticker.innerHTML = `
-      <div class="ticker-left">
-        <span class="pulse-dot white"></span>
-        <span><strong>CRITICAL ALERT (${critical.length}):</strong> ${esc(critical[0].title)} — ${esc(critical[0].zone)}</span>
-      </div>
-      <div class="toolbar-group">
-        <button class="btn btn-xs" style="background:#fff;color:#991b1b" onclick="navigateTo('emergency-notification')">Open SOS Console</button>
-      </div>
-    `;
-  } else {
-    ticker.classList.add('hidden');
-  }
 }
 
 function renderContent() {
